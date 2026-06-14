@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F5F5"
+    android:padding="24dp">
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <!-- Header -->
+        <LinearLayout
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="24dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <ImageButton
+                android:id="@+id/btnBack"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/ic_arrow_back"
+                android:contentDescription="Back"
+                android:layout_marginEnd="16dp"
+                app:tint="@color/black"/>
+
+            <TextView
+                android:text="@string/add_expense_title"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/black"/>
+        </LinearLayout>
+
+        <TextView
+            android:text="@string/add_expense_subtitle"
+            android:textSize="14sp"
+            android:textColor="@color/black"
+            android:layout_marginBottom="24dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+
+        <!-- Description Input -->
+        <TextView
+            android:text="Description*"
+            android:textColor="@color/black"
+            android:textStyle="bold"
+            android:layout_marginBottom="8dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+
+        <EditText
+            android:id="@+id/descriptionInput"
+            android:hint="What was this expense for?"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="16dp"
+            android:background="@drawable/bg_input_rounded"
+            android:textColor="@color/black"
+            android:textColorHint="#888888"
+            android:layout_marginBottom="20dp"/>
+
+        <!-- Amount Input -->
+        <TextView
+            android:text="Amount*"
+            android:textColor="@color/black"
+            android:textStyle="bold"
+            android:layout_marginBottom="8dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+
+        <EditText
+            android:id="@+id/amountInput"
+            android:hint="0.00"
+            android:inputType="numberDecimal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="16dp"
+            android:background="@drawable/bg_input_rounded"
+            android:textColor="@color/black"
+            android:drawableStart="@drawable/ic_arrow_back"
+            android:drawableTint="@color/black"
+            android:textColorHint="#888888"
+            android:layout_marginBottom="20dp"/>
+        <!-- Note: Re-using arrow back as currency placeholder if needed, or just text -->
+
+        <!-- Date Input -->
+        <TextView
+            android:text="Date*"
+            android:textColor="@color/black"
+            android:textStyle="bold"
+            android:layout_marginBottom="8dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+
+        <EditText
+            android:id="@+id/dateInput"
+            android:hint="Select date"
+            android:focusable="false"
+            android:clickable="true"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="16dp"
+            android:background="@drawable/bg_input_rounded"
+            android:textColor="@color/black"
+            android:textColorHint="#888888"
+            android:drawableEnd="@android:drawable/ic_menu_today"
+            android:drawableTint="#000000"
+            android:layout_marginBottom="20dp"/>
+
+        <!-- Paid By Input -->
+        <TextView
+            android:text="Paid By*"
+            android:textColor="@color/black"
+            android:textStyle="bold"
+            android:layout_marginBottom="8dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+
+        <Spinner
+            android:id="@+id/paidBySpinner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="12dp"
+            android:background="@drawable/bg_input_rounded"
+            android:layout_marginBottom="24dp"/>
+
+        <!-- Split Method -->
+        <TextView
+            android:text="Split Method"
+            android:textColor="@color/black"
+            android:textStyle="bold"
+            android:layout_marginBottom="12dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+
+        <RadioGroup
+            android:id="@+id/splitMethodGroup"
+            android:orientation="horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:weightSum="2"
+            android:padding="2dp"
+            android:layout_marginBottom="8dp">
+
+            <RadioButton
+                android:id="@+id/splitEqually"
+                android:text="Equally"
+                android:button="@null"
+                android:gravity="center"
+                android:layout_weight="1"
+                android:layout_width="0dp"
+                android:textStyle="bold"
+                android:layout_height="match_parent"
+                android:background="@drawable/selector_toggle_bg"
+                android:textColor="#009eff"
+                android:layout_marginEnd="4dp"
+                android:checked="true" />
+
+            <RadioButton
+                android:id="@+id/splitCustom"
+                android:text="Custom"
+                android:button="@null"
+                android:gravity="center"
+                android:layout_weight="1"
+                android:layout_width="0dp"
+                android:textStyle="bold"
+                android:layout_height="match_parent"
+                android:background="@drawable/selector_toggle_bg"
+                android:textColor="#009eff"
+                android:layout_marginStart="4dp"/>
+        </RadioGroup>
+
+        <!-- Custom Split Section -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/customSplitSection"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            android:layout_marginTop="8dp"
+            android:padding="16dp"
+            android:background="@drawable/bg_card_rounded"
+            android:backgroundTint="@color/white">
+
+            <TextView
+                android:id="@+id/customSplitTitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="Allocations"
+                android:textColor="@color/black"
+                android:textStyle="bold"
+                android:textSize="16sp"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"/>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvSplitMembers"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                app:layout_constraintTop_toBottomOf="@id/customSplitTitle"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"/>
+
+            <TextView
+                android:id="@+id/customSplitAllocated"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Allocated: $0.00"
+                android:textColor="#000000"
+                android:layout_marginTop="12dp"
+                app:layout_constraintTop_toBottomOf="@id/rvSplitMembers"
+                app:layout_constraintStart_toStartOf="parent"/>
+
+            <TextView
+                android:id="@+id/customSplitRemaining"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Remaining: $0.00"
+                android:textColor="@color/redAccent"
+                android:layout_marginTop="4dp"
+                app:layout_constraintTop_toBottomOf="@id/customSplitAllocated"
+                app:layout_constraintStart_toStartOf="parent"/>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- Receipt (Optional) -->
+        <TextView
+            android:text="Receipt (Optional)"
+            android:textColor="@color/black"
+            android:textStyle="bold"
+            android:layout_marginTop="24dp"
+            android:layout_marginBottom="8dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+
+        <LinearLayout
+            android:id="@+id/attachReceiptSection"
+            android:orientation="horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="24dp"
+            android:gravity="center"
+            android:background="@drawable/bg_dashed_border">
+
+            <ImageView
+                android:src="@android:drawable/ic_menu_camera"
+                app:tint="#000000"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_marginEnd="8dp"/>
+
+            <TextView
+                android:text="Attach Receipt"
+                android:textSize="16sp"
+                android:textColor="#000000"
+                android:textStyle="bold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+        </LinearLayout>
+
+        <!-- Receipt Thumbnail -->
+        <ImageView
+            android:id="@+id/receiptThumbnail"
+            android:layout_width="match_parent"
+            android:layout_height="200dp"
+            android:scaleType="centerCrop"
+            android:visibility="gone"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_card_rounded"/>
+
+        <!-- Save Button -->
+        <Button
+            android:id="@+id/saveExpenseButton"
+            android:text="Save Expense"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:layout_marginTop="32dp"
+            android:layout_marginBottom="32dp"
+            android:background="@drawable/bg_button_primary"
+            android:textColor="@color/black"
+            app:backgroundTint="@null"/>
+
+    </LinearLayout>
+</ScrollView>

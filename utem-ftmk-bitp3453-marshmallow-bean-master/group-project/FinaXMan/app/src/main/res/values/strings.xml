@@ -1,0 +1,52 @@
+<resources>
+    <string name="app_name">FinaXMan</string>
+    <string name="receipt_capture">Receipt Capture</string>
+    <string name="camera_permission_denied">Camera permission denied. Please allow camera access.</string>
+    <string name="try_again">Try Again</string>
+    <string name="gallery">Gallery</string>
+    <string name="capture">Capture</string>
+    <string name="flash_off">Flash Off</string>
+    <string name="flash_on">Flash On</string>
+    <string name="receipt_preview">Receipt Preview</string>
+    <string name="delete">Delete</string>
+    <string name="save_receipt">Save Receipt</string>
+    <string name="receipt_deleted">Receipt deleted</string>
+    <string name="download">Download</string>
+    <string name="share">Share</string>
+    <string name="select_who_paid">Select who paid</string>
+
+    //add expense
+
+    <string name="add_expense_title">Add Expense</string>
+    <string name="add_expense_subtitle">Add a new expense to this group</string>
+    <string name="add_expense_hint_description">What was this expense for?</string>
+    <string name="add_expense_hint_amount">$0.00</string>
+    <string name="add_expense_hint_date">Select date</string>
+    <string name="add_expense_split_method">Split Method</string>
+    <string name="add_expense_split_equally">Equally</string>
+    <string name="add_expense_split_custom">Custom</string>
+    <string name="add_expense_receipt_label">Receipt (Optional)</string>
+    <string name="add_expense_attach_receipt">Attach Receipt</string>
+    <string name="add_expense_save_button">Save Expense</string>
+
+    <string name="receipt_description_placeholder">Description: --</string>
+    <string name="receipt_amount_placeholder">Amount: --</string>
+    <string name="receipt_date_placeholder">Date: --</string>
+    <string name="receipt_group_placeholder">Group: --</string>
+    <string name="receipt_paid_by_placeholder">Paid By: --</string>
+
+    <string name="receipt_details_title">Receipt Details</string>
+    <string name="receipt_information">Receipt Information</string>
+
+    <string-array name="group_types">
+        <item>Select Type</item>
+        <item>Trip / Travel</item>
+        <item>Rent / Housing</item>
+        <item>Food / Dining</item>
+        <item>Utilities</item>
+        <item>Event / Party</item>
+        <item>Shopping</item>
+        <item>Project / Work</item>
+        <item>Others</item>
+    </string-array>
+</resources>

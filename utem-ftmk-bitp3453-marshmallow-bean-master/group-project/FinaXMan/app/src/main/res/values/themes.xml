@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <style name="Base.Theme.FinaXMan" parent="Theme.Material3.DayNight.NoActionBar">
+    </style>
+
+    <style name="Theme.FinaXMan" parent="Base.Theme.FinaXMan">
+        <item name="android:statusBarColor">@color/finax_black</item>
+        <item name="android:navigationBarColor">@color/finax_black</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+</resources>

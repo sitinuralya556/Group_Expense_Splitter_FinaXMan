@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="finax_black">#121212</color>
+    <color name="finax_green">#9EEA4D</color>
+
+    <color name="darkGray">#1C1C1C</color>
+    <color name="greenAccent">#00FF88</color>
+    <color name="redAccent">#FF3B30</color>
+    <color name="limeAccent">#9EEA4D</color>
+    <color name="backgroundDark">#121212</color>
+    <color name="red">#FF0000</color>
+</resources>

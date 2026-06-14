@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="#F5F5F5"
+    android:paddingTop="22dp">
+
+    <!-- ===== BACK BUTTON + TITLE ===== -->
+    <ImageView
+        android:id="@+id/btnBack"
+        android:layout_width="28dp"
+        android:layout_height="28dp"
+        android:src="@drawable/ic_arrow_back"
+        android:layout_alignParentStart="true"
+        android:layout_margin="16dp"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Edit Profile"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:layout_centerHorizontal="true"
+        android:layout_alignTop="@id/btnBack"/>
+
+    <!-- ===== PROFILE PHOTO WITH EDIT ICON ===== -->
+    <FrameLayout
+        android:id="@+id/photoContainer"
+        android:layout_width="110dp"
+        android:layout_height="110dp"
+        android:layout_below="@id/btnBack"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="24dp">
+
+        <ImageView
+            android:id="@+id/imgEditAvatar"
+            android:layout_width="110dp"
+            android:layout_height="110dp"
+            android:src="@drawable/ic_profile"
+            android:background="@drawable/bg_circle"
+            android:scaleType="centerCrop"
+            android:clipToOutline="true"/>
+
+        <ImageView
+            android:id="@+id/btnChangePhoto"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_gravity="bottom|end"
+            android:src="@drawable/ic_camera_black"/>
+
+    </FrameLayout>
+
+    <!-- ===== NAME CARD ===== -->
+    <LinearLayout
+        android:id="@+id/cardName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@drawable/bg_white_card"
+        android:padding="12dp"
+        android:layout_below="@id/photoContainer"
+        android:layout_marginTop="20dp"
+        android:layout_marginHorizontal="16dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Full Name"
+            android:textSize="14sp"
+            android:textColor="#666666"
+            android:paddingBottom="5dp"/>
+
+        <EditText
+            android:id="@+id/etName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Enter your name"
+            android:background="@drawable/bg_input_rounded"
+            android:padding="16dp"/>
+    </LinearLayout>
+
+    <!-- ===== EMAIL DISPLAY (NOT EDITABLE) ===== -->
+    <TextView
+        android:id="@+id/tvEmail"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="email@example.com"
+        android:textColor="#666666"
+        android:textStyle="italic"
+        android:layout_below="@id/cardName"
+        android:layout_marginTop="8dp"
+        android:layout_marginHorizontal="16dp"
+        android:paddingStart="8dp"/>
+
+    <!-- ===== NEW PASSWORD CARD ===== -->
+    <LinearLayout
+        android:id="@+id/cardNewPassword"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@drawable/bg_white_card"
+        android:padding="12dp"
+        android:layout_below="@id/tvEmail"
+        android:layout_marginTop="16dp"
+        android:layout_marginHorizontal="16dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="New Password (optional)"
+            android:textSize="14sp"
+            android:textColor="#666666"
+            android:paddingBottom="5dp"/>
+
+        <!-- Password Field with Toggle -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilNewPassword"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:passwordToggleEnabled="true"
+            app:passwordToggleTint="#888888"
+            app:hintEnabled="false">
+
+            <EditText
+                android:id="@+id/etNewPassword"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Leave blank to keep current"
+                android:inputType="textPassword"
+                android:paddingStart="16dp"
+                android:paddingEnd="48dp"
+                android:background="@drawable/bg_input_rounded" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+    </LinearLayout>
+
+    <!-- ===== CONFIRM PASSWORD CARD ===== -->
+    <LinearLayout
+        android:id="@+id/cardConfirmPassword"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@drawable/bg_white_card"
+        android:padding="12dp"
+        android:layout_below="@id/cardNewPassword"
+        android:layout_marginTop="12dp"
+        android:layout_marginHorizontal="16dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Confirm Password"
+            android:textSize="14sp"
+            android:textColor="#666666"
+            android:paddingBottom="5dp"/>
+
+        <!-- Confirm Password Field with Toggle -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilConfirmPassword"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:passwordToggleEnabled="true"
+            app:passwordToggleTint="#888888"
+            app:hintEnabled="false">
+
+            <EditText
+                android:id="@+id/etConfirmPassword"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_input_rounded"
+                android:hint="Re-type new password"
+                android:inputType="textPassword"
+                android:paddingStart="16dp"
+                android:paddingEnd="48dp"/>
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+    </LinearLayout>
+
+
+    <!-- ===== SAVE BUTTON ===== -->
+    <LinearLayout
+        android:id="@+id/btnSave"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_below="@id/cardConfirmPassword"
+        android:layout_marginTop="24dp"
+        android:layout_marginHorizontal="16dp"
+        android:background="@drawable/bg_logout_black"
+        android:gravity="center">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Save Changes"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"/>
+    </LinearLayout>
+
+</RelativeLayout>
